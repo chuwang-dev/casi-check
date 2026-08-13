@@ -13,7 +13,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      {/* suppressHydrationWarning below silences hydration mismatches caused by
+          browser extensions (e.g., Grammarly) injecting data-* attributes into <body>. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
