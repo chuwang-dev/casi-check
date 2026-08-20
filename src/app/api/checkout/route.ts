@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { validateCartItems } from '@/lib/checkout';
 import { createPaystackCheckout } from '@/lib/payments';
+import { sendOrderConfirmationEmail } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -78,6 +79,21 @@ export async function POST(request: Request) {
         },
       },
     });
+
+    // Send confirmation email
+    const emailItems = items.map((item: { productId: string; quantity: number; price: number }) => ({
+      name: products.find((p) => p.id === item.productId)?.id || 'Unknown',
+      quantity: Number(item.quantity),
+      price: Number(item.price),
+    }));
+
+    await sendOrderConfirmationEmail(
+      customerEmail,
+      customerName,
+      reference,
+      validation.total,
+      emailItems
+    );
 
     return NextResponse.json({
       success: true,

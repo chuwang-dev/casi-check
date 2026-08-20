@@ -1,5 +1,7 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { streamText } from "ai";
+
+dotenv.config({ path: ".env.local" });
 
 async function main() {
   const result = streamText({

@@ -10,6 +10,7 @@ import { validateCartItems } from '../lib/checkout';
 import { syncProductSearchIndex } from '../lib/search';
 import { uploadToR2 } from '../lib/storage';
 import { createPaystackCheckout } from '../lib/payments';
+import { sendOrderConfirmationEmail, sendOrderStatusUpdateEmail } from '../lib/email';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -369,16 +370,41 @@ export async function checkoutCart(formData: FormData) {
     },
   });
 
+  // Send confirmation email
+  const emailItems = parsedItems.map((item: any) => ({
+    name: products.find((p) => p.id === item.productId)?.id || 'Unknown',
+    quantity: Number(item.quantity),
+    price: Number(item.price),
+  }));
+
+  await sendOrderConfirmationEmail(
+    customerEmail,
+    customerName,
+    reference,
+    validation.total,
+    emailItems
+  );
+
   revalidatePath('/admin/products');
   return { success: true, orderId: order.id, total: validation.total, reference, authorizationUrl: payment.authorizationUrl };
 }
 
 export async function updateOrderStatus(orderId: string, status: 'PENDING' | 'PAID' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED') {
-  await db.order.update({
+  const order = await db.order.update({
     where: { id: orderId },
     data: { status },
+    include: { customer: true },
   });
 
+  // Send status update email
+  await sendOrderStatusUpdateEmail(
+    order.customer.email,
+    order.customer.name,
+    order.orderNumber,
+    status
+  );
+
   revalidatePath('/admin');
+  revalidatePath('/admin/orders');
   return { success: true, status };
 }
