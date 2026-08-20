@@ -1,17 +1,33 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, NextRequest } from 'next/server';
 import { db } from '@/lib/db';
 import { validateCartItems } from '@/lib/checkout';
 import { createPaystackCheckout } from '@/lib/payments';
 import { sendOrderConfirmationEmail } from '@/lib/email';
+import { rateLimitMiddleware, getSecurityHeaders } from '@/lib/middleware';
+import { validateCheckoutRequest, CheckoutRequestSchema } from '@/lib/validation';
+import { z } from 'zod';
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const items = Array.isArray(body.items) ? body.items : [];
-
-    if (!body.email || !body.name || items.length === 0) {
-      return NextResponse.json({ success: false, error: 'Customer details and cart items are required.' }, { status: 400 });
+    // Apply rate limiting
+    const rateLimitResponse = rateLimitMiddleware('/api/checkout')(request);
+    if (rateLimitResponse) {
+      return rateLimitResponse;
     }
+
+    const body = await request.json();
+
+    // Validate input
+    const validation = await validateCheckoutRequest(body);
+    if (!validation.success) {
+      return NextResponse.json(
+        { success: false, error: validation.error, details: validation.details },
+        { status: 400, headers: getSecurityHeaders() }
+      );
+    }
+
+    const validatedBody = validation.data as z.infer<typeof CheckoutRequestSchema>;
+    const items = validatedBody.items;
 
     const productIds = items.map((item: { productId: string }) => item.productId);
     const products = await db.product.findMany({
@@ -25,7 +41,7 @@ export async function POST(request: Request) {
       stock: product.stock,
     }));
 
-    const validation = await validateCartItems(
+    const cartValidation = await validateCartItems(
       items.map((item: { productId: string; quantity: number }) => ({
         productId: item.productId,
         quantity: Number(item.quantity) || 0,
@@ -33,23 +49,29 @@ export async function POST(request: Request) {
       normalizedProducts
     );
 
-    if (!validation.valid) {
-      return NextResponse.json({ success: false, error: validation.errors[0] }, { status: 400 });
+    if (!cartValidation.valid) {
+      return NextResponse.json(
+        { success: false, error: cartValidation.errors[0] },
+        { status: 400, headers: getSecurityHeaders() }
+      );
     }
 
-    const customerEmail = String(body.email).trim().toLowerCase();
-    const customerName = String(body.name).trim();
-    const customerPhone = String(body.phone ?? '').trim() || null;
+    const customerEmail = validatedBody.email.toLowerCase();
+    const customerName = validatedBody.name.trim();
+    const customerPhone = validatedBody.phone || null;
     const reference = `ORD-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
 
     const payment = await createPaystackCheckout({
       email: customerEmail,
-      amount: validation.total,
+      amount: cartValidation.total,
       reference,
     });
 
     if (!payment.success || !payment.authorizationUrl) {
-      return NextResponse.json({ success: false, error: payment.error ?? 'Payment initialization failed.' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: payment.error ?? 'Payment initialization failed.' },
+        { status: 400, headers: getSecurityHeaders() }
+      );
     }
 
     const customer = await db.customer.upsert({
@@ -65,9 +87,9 @@ export async function POST(request: Request) {
     const order = await db.order.create({
       data: {
         orderNumber: reference,
-        subtotal: validation.total,
+        subtotal: cartValidation.total,
         shippingFee: 0,
-        total: validation.total,
+        total: cartValidation.total,
         customerId: customer.id,
         status: 'PENDING',
         items: {
@@ -91,18 +113,25 @@ export async function POST(request: Request) {
       customerEmail,
       customerName,
       reference,
-      validation.total,
+      cartValidation.total,
       emailItems
     );
 
-    return NextResponse.json({
-      success: true,
-      orderId: order.id,
-      reference,
-      total: validation.total,
-      authorizationUrl: payment.authorizationUrl,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        orderId: order.id,
+        reference,
+        total: cartValidation.total,
+        authorizationUrl: payment.authorizationUrl,
+      },
+      { headers: getSecurityHeaders() }
+    );
   } catch (error) {
-    return NextResponse.json({ success: false, error: 'Checkout could not be processed.' }, { status: 500 });
+    console.error('Checkout error:', error);
+    return NextResponse.json(
+      { success: false, error: 'Checkout could not be processed.' },
+      { status: 500, headers: getSecurityHeaders() }
+    );
   }
 }
