@@ -11,7 +11,7 @@ function getResend() {
   return resend;
 }
 
-const fromEmail = process.env.NOTIFICATION_EMAIL || 'noreply@casi-check.com';
+const fromEmail = process.env.NOTIFICATION_EMAIL || 'noreply@autoforge.com';
 
 export async function sendOrderConfirmationEmail(
   customerEmail: string,

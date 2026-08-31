@@ -1,6 +1,6 @@
 # Production Deployment Guide
 
-This guide covers setting up and deploying the Casi-Check commerce platform to production.
+This guide covers setting up and deploying the AutoForge commerce platform to production.
 
 ## Table of Contents
 
@@ -68,8 +68,8 @@ openssl rand -base64 32
 
 **Using Self-Hosted PostgreSQL**:
 ```bash
-createdb casi_check
-psql casi_check -c "CREATE EXTENSION IF NOT EXISTS hstore;"
+createdb autoforge
+psql autoforge -c "CREATE EXTENSION IF NOT EXISTS hstore;"
 ```
 
 ### 2. Run Migrations
@@ -192,7 +192,7 @@ Deploy with ECS/Fargate or EC2 with environment variables.
 1. Sign up at [cloudflare.com](https://cloudflare.com)
 2. Create R2 bucket:
    - Dashboard → R2 → Create Bucket
-   - Name: `casi-check-storage`
+  - Name: `autoforge-storage`
 3. Create API token:
    - Settings → API Tokens → Create Token
    - Permissions: R2 (read, write, list)
@@ -328,13 +328,13 @@ export async function logEvent(name: string, data: any) {
 # Daily backup script
 #!/bin/bash
 DATE=$(date +%Y%m%d_%H%M%S)
-BACKUP_FILE="/backups/casi-check_$DATE.sql"
+BACKUP_FILE="/backups/autoforge_$DATE.sql"
 
 pg_dump $DATABASE_URL > $BACKUP_FILE
 gzip $BACKUP_FILE
 
 # Upload to S3
-aws s3 cp "${BACKUP_FILE}.gz" s3://backups/casi-check/
+aws s3 cp "${BACKUP_FILE}.gz" s3://backups/autoforge/
 ```
 
 ## Deployment Checklist
@@ -431,4 +431,4 @@ export async function GET() {
 For issues or questions:
 - Check logs in deployment platform dashboard
 - Review error tracking service (Sentry/Axiom)
-- Check GitHub issues: [github.com/nearly-working/casi-check/issues](https://github.com/nearly-working/casi-check/issues)
+- Check GitHub issues: [GitHub repository issues](https://github.com/nearly-working/casi-check/issues)

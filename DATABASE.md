@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the Casi-Check PostgreSQL database schema managed by Prisma ORM. The database stores data for alumni verification, product catalog, inventory management, customer orders, and payment tracking.
+This document describes the AutoForge PostgreSQL database schema managed by Prisma ORM. The database stores data for alumni verification, product catalog, inventory management, customer orders, and payment tracking.
 
 ## Database Connection
 
@@ -18,7 +18,7 @@ postgresql://[user]:[password]@[host]:[port]/[database]?schema=public
 
 **Example**:
 ```
-postgresql://admin:secure_password@db.example.com:5432/casi_check?schema=public
+postgresql://admin:secure_password@db.example.com:5432/autoforge?schema=public
 ```
 
 ## Tables

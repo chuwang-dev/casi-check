@@ -59,7 +59,7 @@ const galleryProducts: Product[] = [
 ];
 
 const testimonials: Testimonial[] = [
-  { id: 1, quote: 'Casi-Check makes parts sourcing easy and reliable. Their response time is excellent.', author: 'Obinna N., Workshop Manager', rating: 5 },
+  { id: 1, quote: 'AutoForge makes parts sourcing easy and reliable. Their response time is excellent.', author: 'Obinna N., Workshop Manager', rating: 5 },
   { id: 2, quote: 'Great selection, fast delivery, and quality parts at the right price.', author: 'Chimamanda A., Auto Dealer', rating: 4 },
 ];
 
@@ -111,7 +111,7 @@ export default function HomePage() {
       <header className="site-header">
         <div className="container header-inner">
           <div className="brand">
-            <span className="brand-mark">Casi-Check</span>
+            <span className="brand-mark">AutoForge</span>
             <span className="brand-tag">Auto Parts & Repair</span>
           </div>
           <nav className="main-nav">
@@ -133,7 +133,7 @@ export default function HomePage() {
             <span className="eyebrow">Automobile Parts Dealers</span>
             <h1>Premium parts, fast delivery, and trusted service from Jahi Abuja.</h1>
             <p>
-              Casi-Check supplies genuine auto parts for fleets, workshops, and car owners. Explore top categories, shop with images and pricing, and track deliveries directly on WhatsApp.
+              AutoForge supplies genuine auto parts for fleets, workshops, and car owners. Explore top categories, shop with images and pricing, and track deliveries directly on WhatsApp.
             </p>
             <div className="hero-actions">
               <a href="#gallery" className="button button-primary">Browse Parts</a>
@@ -288,7 +288,7 @@ export default function HomePage() {
                   <strong>Total:</strong> ₦{cartTotal.toLocaleString()}
                 </div>
                 <a
-                  href={`https://wa.me/2348143832354?text=Hello%20Casi-Check,%20I%20would%20like%20to%20order%20the%20following%20items:%20${cartItems.map((item) => encodeURIComponent(item.name)).join(', ')}.%20Total%20budget:%20₦${cartTotal.toLocaleString()}`}
+                  href={`https://wa.me/2348143832354?text=Hello%20AutoForge,%20I%20would%20like%20to%20order%20the%20following%20items:%20${cartItems.map((item) => encodeURIComponent(item.name)).join(', ')}.%20Total%20budget:%20₦${cartTotal.toLocaleString()}`}
                   className="button button-primary"
                   target="_blank"
                   rel="noreferrer"
@@ -344,8 +344,8 @@ export default function HomePage() {
               <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
             </div>
             <div className="contact-actions">
-              <a href={`https://wa.me/2348143832354?text=Hello%20Casi-Check,%20I%20need%20delivery%20tracking.`} className="button button-primary">Delivery Tracking</a>
-              <a href={`https://wa.me/2348143832354?text=Hello%20Casi-Check,%20I%20want%20to%20order%20spare%20parts.`} className="button button-secondary">Message WhatsApp</a>
+                  <a href={`https://wa.me/2348143832354?text=Hello%20AutoForge,%20I%20need%20delivery%20tracking.`} className="button button-primary">Delivery Tracking</a>
+                  <a href={`https://wa.me/2348143832354?text=Hello%20AutoForge,%20I%20want%20to%20order%20spare%20parts.`} className="button button-secondary">Message WhatsApp</a>
             </div>
           </div>
         </div>
@@ -354,7 +354,7 @@ export default function HomePage() {
       <footer className="footer">
         <div className="container footer-inner">
           <div>
-            <h3>Casi-Check</h3>
+            <h3>AutoForge</h3>
             <p>Premium auto parts and repair services for dealers, fleets, and drivers.</p>
           </div>
           <div className="footer-links">
@@ -365,7 +365,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="container footer-copy">
-          <p>© 2026 Casi-Check. All rights reserved.</p>
+          <p>© 2026 AutoForge. All rights reserved.</p>
         </div>
       </footer>
     </main>

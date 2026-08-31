@@ -79,7 +79,7 @@ export function OrderConfirmationEmail({
               If you have any questions, please reply to this email or contact our support team.
             </Text>
             <Text style={footer}>
-              © {new Date().getFullYear()} Casi-Check. All rights reserved.
+              © {new Date().getFullYear()} AutoForge. All rights reserved.
             </Text>
           </Section>
         </Container>
@@ -135,7 +135,7 @@ export function OrderStatusUpdateEmail({
               Track your shipment and view order details by clicking the button above.
             </Text>
             <Text style={footer}>
-              © {new Date().getFullYear()} Casi-Check. All rights reserved.
+              © {new Date().getFullYear()} AutoForge. All rights reserved.
             </Text>
           </Section>
         </Container>

@@ -1,4 +1,4 @@
-# Casi-Check API Documentation
+# AutoForge API Documentation
 
 ## Base URL
 
@@ -565,4 +565,4 @@ curl https://yourdomain.com/api/orders/ORD-1693521600000-abc12345
 For API issues:
 - Check error response for details
 - Review error logs in deployment dashboard
-- Contact support: support@casi-check.com
+- Contact support: support@autoforge.com

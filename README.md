@@ -1,6 +1,6 @@
-# Casi-Check
+# AutoForge
 
-Casi-Check Commerce Platform
+AutoForge Commerce Platform
 A production-ready e-commerce platform for managing product catalogs, processing orders, and handling payments. Built with Next.js 16.3.0, Prisma 7.9.1, PostgreSQL, and modern cloud services.
 
 ## Backend profile
@@ -158,7 +158,7 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for complete setup instructions.
 
 ## Core Business Data Model
 
-The backend should support the primary commerce domain for Casi-Check:
+The backend should support the primary commerce domain for AutoForge:
 
 - `Category`: product classification (engine, brake, suspension, etc.)
 - `Product`: item metadata, pricing, stock, SKU, and media
@@ -196,7 +196,7 @@ npm run dev
 ```
 ## Core business data model
 
-The backend should support the primary commerce domain for Casi-Check:
+The backend should support the primary commerce domain for AutoForge:
 
 - `Category`: product classification (engine, brake, suspension, etc.)
 - `Product`: item metadata, pricing, stock, SKU, and media

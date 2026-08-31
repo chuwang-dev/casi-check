@@ -1,4 +1,4 @@
-# Admin User Guide - Casi-Check Commerce Platform
+# Admin User Guide - AutoForge Commerce Platform
 
 ## Getting Started
 
@@ -427,8 +427,8 @@ The search index updates automatically when you create or modify products.
 - Deployment Guide: [DEPLOYMENT.md](../DEPLOYMENT.md)
 
 **Contact Support**:
-- Email: support@casi-check.com
-- GitHub Issues: [github.com/nearly-working/casi-check/issues](https://github.com/nearly-working/casi-check/issues)
+- Email: support@autoforge.com
+- GitHub Issues: [GitHub repository issues](https://github.com/nearly-working/casi-check/issues)
 
 ---
 
@@ -463,7 +463,7 @@ A: Currently, products must be added individually. Bulk import via CSV is planne
 A: No. Deleting a product permanently removes it. Always verify before deleting.
 
 **Q: How are customer payments secured?**
-A: Payments are processed through Paystack, a PCI-DSS compliant payment provider. Casi-Check never stores credit card information.
+A: Payments are processed through Paystack, a PCI-DSS compliant payment provider. AutoForge never stores credit card information.
 
 **Q: Can customers see the admin panel?**
 A: No. The admin panel is password-protected and only accessible to admin users.
@@ -480,5 +480,5 @@ A: Order data is visible in the Orders dashboard. Export feature is coming in a 
 ---
 
 **Last Updated**: January 2024
-**Platform**: Casi-Check Commerce System
+**Platform**: AutoForge Commerce System
 **Version**: 1.0

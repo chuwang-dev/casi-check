@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: casi-check
+    name: autoforge
     env: node
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
